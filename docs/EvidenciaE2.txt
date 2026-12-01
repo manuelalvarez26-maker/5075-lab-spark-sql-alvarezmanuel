@@ -1,0 +1,17 @@
+PS C:\Users\EXPERTO\Documents\Big Data aplicado\Laboratorio\6\5075-lab-spark-sql-alvarezmanuel> docker exec -it namenode hdfs dfs -fs hdfs://namenode:9000 -ls -R /datos
+drwxrwxrwx   - hadoop supergroup          0 2026-12-01 16:56 /datos/alertas_termicas
+drwxrwxrwx   - hadoop supergroup          0 2026-12-01 18:57 /datos/curated
+drwxr-xr-x   - spark  supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas
+-rw-r--r--   3 spark  supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/_SUCCESS
+drwxr-xr-x   - spark  supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Centro
+-rw-r--r--   3 spark  supergroup       1378 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Centro/part-00000-6b35484e-0725-4173-bd65-115b52efce76.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Este
+-rw-r--r--   3 spark  supergroup       1354 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Este/part-00000-6b35484e-0725-4173-bd65-115b52efce76.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Norte
+-rw-r--r--   3 spark  supergroup       1380 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Norte/part-00000-6b35484e-0725-4173-bd65-115b52efce76.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Oeste
+-rw-r--r--   3 spark  supergroup       1354 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Oeste/part-00000-6b35484e-0725-4173-bd65-115b52efce76.c000.snappy.parquet
+drwxr-xr-x   - spark  supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Sur
+-rw-r--r--   3 spark  supergroup       1380 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Sur/part-00000-6b35484e-0725-4173-bd65-115b52efce76.c000.snappy.parquet
+drwxrwxrwx   - hadoop supergroup          0 2026-12-01 17:48 /datos/raw
+-rwxrwxrwx   3 hadoop supergroup      36019 2026-12-01 17:48 /datos/raw/telemetria_envios.csv

@@ -1,0 +1,80 @@
+>> docker exec -it namenode hdfs dfs -fs hdfs://namenode:9000 -ls -R /datos/curated/resumen_rutas/
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/01 18:56:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 18:57:00 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/12/01 18:57:00 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/12/01 18:57:02 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/12/01 18:57:02 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore UNKNOWN@172.18.0.2
+Spark Web UI available at http://spark-master:4040
+Spark master: spark://spark-master:7077, Application Id: app-20261201185659-0008
+Time taken: 5.14 seconds
+== Parsed Logical Plan ==
+'Aggregate ['id_ruta, 'zona], ['id_ruta, 'zona, 'COUNT('id_envio) AS total_envios#33, 'ROUND('AVG('retraso_min), 2) AS retraso_medio_min#34, 'ROUND('AVG('temperatura_c), 2) AS temp_media_c#35]
++- 'Filter (isnotnull('temperatura_c) AND ('retraso_min >= 0))
+   +- 'UnresolvedRelation [telemetria_raw], [], false
+
+== Analyzed Logical Plan ==
+id_ruta: string, zona: string, total_envios: bigint, retraso_medio_min: double, temp_media_c: double
+Aggregate [id_ruta#18, zona#19], [id_ruta#18, zona#19, count(id_envio#17) AS total_envios#33L, round(avg(retraso_min#23), 2) AS retraso_medio_min#34, round(avg(temperatura_c#22), 2) AS temp_media_c#35]
++- Filter (isnotnull(temperatura_c#22) AND (retraso_min#23 >= 0))
+   +- SubqueryAlias telemetria_raw
+      +- View (`telemetria_raw`, [id_envio#17,id_ruta#18,zona#19,vehiculo_id#20,producto#21,temperatura_c#22,retraso_min#23,marca_tiempo#24])
+         +- Relation [id_envio#17,id_ruta#18,zona#19,vehiculo_id#20,producto#21,temperatura_c#22,retraso_min#23,marca_tiempo#24] csv
+
+== Optimized Logical Plan ==
+Aggregate [id_ruta#18, zona#19], [id_ruta#18, zona#19, count(id_envio#17) AS total_envios#33L, round(avg(retraso_min#23), 2) AS retraso_medio_min#34, round(avg(temperatura_c#22), 2) AS temp_media_c#35]
++- Project [id_envio#17, id_ruta#18, zona#19, temperatura_c#22, retraso_min#23]
+   +- Filter (isnotnull(retraso_min#23) AND (isnotnull(temperatura_c#22) AND (retraso_min#23 >= 0)))
+      +- Relation [id_envio#17,id_ruta#18,zona#19,vehiculo_id#20,producto#21,temperatura_c#22,retraso_min#23,marca_tiempo#24] csv
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[id_ruta#18, zona#19], functions=[count(id_envio#17), avg(retraso_min#23), avg(temperatura_c#22)], output=[id_ruta#18, zona#19, total_envios#33L, retraso_medio_min#34, temp_media_c#35])
+   +- Exchange hashpartitioning(id_ruta#18, zona#19, 200), ENSURE_REQUIREMENTS, [plan_id=45]
+      +- HashAggregate(keys=[id_ruta#18, zona#19], functions=[partial_count(id_envio#17), partial_avg(retraso_min#23), partial_avg(temperatura_c#22)], output=[id_ruta#18, zona#19, count#49L, sum#50, count#51L, sum#52, count#53L])
+         +- Filter ((isnotnull(retraso_min#23) AND isnotnull(temperatura_c#22)) AND (retraso_min#23 >= 0))
+            +- FileScan csv [id_envio#17,id_ruta#18,zona#19,temperatura_c#22,retraso_min#23] Batched: false, DataFilters: [isnotnull(retraso_min#23), isnotnull(temperatura_c#22), (retraso_min#23 >= 0)], Format: CSV, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/datos/raw/telemetria_envios.csv], PartitionFilters: [], PushedFilters: [IsNotNull(retraso_min), IsNotNull(temperatura_c), GreaterThanOrEqual(retraso_min,0)], ReadSchema: struct<id_envio:string,id_ruta:string,zona:string,temperatura_c:double,retraso_min:int>
+
+Time taken: 0.244 seconds, Fetched 1 row(s)
+Time taken: 0.12 seconds
+26/12/01 18:57:10 WARN SessionState: METASTORE_FILTER_HOOK will be ignored, since hive.security.authorization.manager is set to instance of HiveAuthorizerFactory.
+26/12/01 18:57:10 WARN HiveConf: HiveConf of name hive.internal.ss.authz.settings.applied.marker does not exist
+26/12/01 18:57:10 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/12/01 18:57:10 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/12/01 18:57:11 WARN ObjectStore: Failed to get database global_temp, returning NoSuchObjectException
+Time taken: 3.179 seconds
+Centro  RUTA-C01        27      11.56   5.41
+Centro  RUTA-C02        32      13.47   5.3
+Centro  RUTA-C03        28      15.57   5.77
+Este    RUTA-E01        35      12.26   5.1
+Este    RUTA-E02        49      18.63   5.19
+Norte   RUTA-N01        29      15.07   5.18
+Norte   RUTA-N02        26      19.92   6.06
+Norte   RUTA-N03        34      10.44   5.15
+Oeste   RUTA-O01        48      21.94   5.69
+Oeste   RUTA-O02        47      19.02   6.38
+Sur     RUTA-S01        29      18.07   4.82
+Sur     RUTA-S02        30      12.57   6.46
+Sur     RUTA-S03        36      9.28    5.29
+Time taken: 0.843 seconds, Fetched 13 row(s)
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug spark-master
+    Learn more at https://docs.docker.com/go/debug-cli/
+-rw-r--r--   3 spark supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/_SUCCESS
+drwxr-xr-x   - spark supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Centro
+-rw-r--r--   3 spark supergroup       1378 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Centro/part-00000-6b35484e-0725-4173-bd65-115b52efce76.c000.snappy.parquet
+drwxr-xr-x   - spark supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Este
+-rw-r--r--   3 spark supergroup       1354 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Este/part-00000-6b35484e-0725-4173-bd65-115b52efce76.c000.snappy.parquet
+drwxr-xr-x   - spark supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Norte
+-rw-r--r--   3 spark supergroup       1380 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Norte/part-00000-6b35484e-0725-4173-bd65-115b52efce76.c000.snappy.parquet
+drwxr-xr-x   - spark supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Oeste
+-rw-r--r--   3 spark supergroup       1354 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Oeste/part-00000-6b35484e-0725-4173-bd65-115b52efce76.c000.snappy.parquet
+drwxr-xr-x   - spark supergroup          0 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Sur
+-rw-r--r--   3 spark supergroup       1380 2026-12-01 18:57 /datos/curated/resumen_rutas/zona=Sur/part-00000-6b35484e-0725-4173-bd65-115b52efce76.c000.snappy.parquet
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug namenode
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\Users\EXPERTO\Documents\Big Data aplicado\Laboratorio\6\5075-lab-spark-sql-alvarezmanuel> 
