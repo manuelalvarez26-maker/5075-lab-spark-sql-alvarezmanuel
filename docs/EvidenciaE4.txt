@@ -1,0 +1,51 @@
+PS C:\Users\EXPERTO\Documents\Big Data aplicado\Laboratorio\6\5075-lab-spark-sql-alvarezmanuel> docker exec -it spark-master /opt/spark/bin/spark-sql --master local[*] -e "SELECT * FROM parquet.\`hdfs://namenode:9000/datos/alertas_termicas\`;"
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/03 16:24:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/03 16:24:07 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/12/03 16:24:07 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/12/03 16:24:10 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/12/03 16:24:10 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore UNKNOWN@172.21.0.8
+26/12/03 16:24:10 WARN ObjectStore: Failed to get database default, returning NoSuchObjectException
+Spark Web UI available at http://spark-master:4040
+Spark master: local[*], Application Id: local-1796315046981
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug spark-master
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\Users\EXPERTO\Documents\Big Data aplicado\Laboratorio\6\5075-lab-spark-sql-alvarezmanuel> docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh --topic telemetria-sensores --bootstrap-server kafka:19092
+>{"id_envio":"ENV-101","id_ruta":"RUTA-NORTE","temperatura_c":4.2,"marca_tiempo":"2026-12-03 16:45:00"}
+{"id_envio":"ENV-102","id_ruta":"RUTA-SUR","temperatura_c":9.8,"marca_tiempo":"2026-12-03 16:45:05"}
+{"id_envio":"ENV-103","id_ruta":"RUTA-CENTRO","temperatura_c":6.5,"marca_tiempo":"2026-12-03 16:45:10"}
+{"id_envio":"ENV-104","id_ruta":"RUTA-ESTE","temperatura_c":11.4,"marca_tiempo":"2026-12-03 16:45:15"}
+{"id_envio":"ENV-105","id_ruta":"RUTA-OESTE","temperatura_c":7.9,"marca_tiempo":"2026-12-03 16:45:20"}
+{"id_envio":"ENV-106","id_ruta":"RUTA-SUR","temperatura_c":12.1,"marca_tiempo":"2026-12-03 16:45:25"}>>>>>
+>^C
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug kafka
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\Users\EXPERTO\Documents\Big Data aplicado\Laboratorio\6\5075-lab-spark-sql-alvarezmanuel> docker exec -it namenode hdfs dfs -fs hdfs://namenode:9000 -ls /datos/alertas_termicas
+>> docker exec -it spark-master /opt/spark/bin/spark-sql --master local[*] -e "SELECT * FROM parquet.\`hdfs://namenode:9000/datos/alertas_termicas\`;"
+Found 3 items
+drwxr-xr-x   - spark supergroup          0 2026-12-03 16:29 /datos/alertas_termicas/_spark_metadata
+-rw-r--r--   3 spark supergroup       2064 2026-12-03 16:29 /datos/alertas_termicas/part-00000-0fb4576e-8d0f-4af1-92a8-ec39c5aa7052-c000.snappy.parquet
+-rw-r--r--   3 spark supergroup        807 2026-12-03 16:27 /datos/alertas_termicas/part-00000-c6c7e474-a5df-4a7a-b284-fe217357dceb-c000.snappy.parquet
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug namenode
+    Learn more at https://docs.docker.com/go/debug-cli/
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/03 16:29:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/03 16:29:36 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/12/03 16:29:37 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/12/03 16:29:37 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/12/03 16:29:39 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/12/03 16:29:39 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore UNKNOWN@172.21.0.8
+Spark Web UI available at http://spark-master:4041
+Spark master: local[*], Application Id: local-1796315376697
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug spark-master
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\Users\EXPERTO\Documents\Big Data aplicado\Laboratorio\6\5075-lab-spark-sql-alvarezmanuel> 
