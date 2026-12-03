@@ -9,7 +9,7 @@ Proyecto de ingeniería de datos orientado a la supervisión integral de la cade
 ```text
 5075-lab-spark-sql-alvarezmanuel/
 ├── README.md                        # Documentación técnica, despliegue y guía de ejecución
-├── data/
+├── etl_logistica.sql                # Consultas analíticas y transformaciones en Spark SQL├── data/
 │   └── telemetria_envios.csv        # Dataset origen de telemetría logística
 ├── docs/
 │   ├── informe_laboratorio.pdf      # Memoria técnica completa del laboratorio
@@ -21,7 +21,6 @@ Proyecto de ingeniería de datos orientado a la supervisión integral de la cade
 │       ├── EvidenciaE5_1.png        # Auditoría Spark Web UI: Vista general de Spark Jobs
 │       └── EvidenciaE5_2.png        # Auditoría Spark Web UI: DAG Visualization y Shuffle
 └── src/
-    ├── etl_batch_medallion.py       # Fase 1: Ingesta Batch Raw -> Curated (Parquet/Snappy)
     └── streaming_alertas_sql.py     # Fase 2: Structured Streaming Kafka -> Spark SQL -> HDFS
 ```
 
